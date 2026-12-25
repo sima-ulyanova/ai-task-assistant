@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { getAuthToken } from "../utils/authCookie.js";
-import { jwtSecret } from "./config/env.js";
+import { jwtSecret } from "../config/env.js";
 
 export const requireAuth = (req, res, next) => {
   const token = getAuthToken(req);

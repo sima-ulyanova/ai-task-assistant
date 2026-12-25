@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { jwtSecret } from "./config/env.js";
+import { jwtSecret } from "../config/env.js";
 
 const COOKIE_NAME = "task_token";
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
