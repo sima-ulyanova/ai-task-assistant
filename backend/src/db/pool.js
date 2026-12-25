@@ -1,0 +1,9 @@
+import "../config/env.js";
+import pg from "pg";
+
+const { Pool } = pg;
+export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+pool.on("error", (error) => {
+  console.error("Необработанная ошибка соединения с PostgreSQL:", error);
+});
