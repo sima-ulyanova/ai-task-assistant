@@ -35,4 +35,28 @@ createdb tasks
 ```bash
 psql "postgresql://postgres:postgres@localhost:5432/tasks" -f database/schema.sql
 ```
+### Настройка окружения
+
+## Запуск сервисов
+
+Каждый сервис запускается в отдельном терминале.
+
+**Терминал 1 — Python-анализатор текста:**
+
+```bash
+cd analyzer
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+```Windows PowerShell
+cd analyzer
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
+```
+
 
